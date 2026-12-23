@@ -1,6 +1,6 @@
 """Lot 1: a long server stream through each transport, server memory sampled along it.
 
-    ../fastgrpc/.venv/bin/python bench/stream_bench.py [--messages 200000] [--slow]
+    ../fastgrpc3/.venv/bin/python bench/stream_bench.py [--messages 200000] [--slow]
 
 The server (pinned to CPU 0) streams `--messages` medium messages for one `Small(id=N)`
 request; the client (pinned to CPUs 2-3, raw `grpc.aio`, no decoding) reads them, sleeping
@@ -15,7 +15,7 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-FASTGRPC = HERE.parents[1] / "fastgrpc"
+FASTGRPC = HERE.parents[1] / "fastgrpc3"
 sys.path.insert(0, str(FASTGRPC / "benches"))
 
 from contract import make_models  # noqa: E402

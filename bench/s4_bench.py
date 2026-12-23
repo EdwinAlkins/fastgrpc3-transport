@@ -1,6 +1,6 @@
 """Spike S4 benchmark: the servers of the spike against grpc.aio, with fastgrpc3's harness.
 
-    ../fastgrpc/.venv/bin/python bench/s4_bench.py [--servers raw fastgrpc3 tonic-echo ...]
+    ../fastgrpc3/.venv/bin/python bench/s4_bench.py [--servers raw fastgrpc3 tonic-echo ...]
 
 Each server runs alone, pinned to one CPU with all its threads; `ghz` loads it from other
 CPUs with the requests of fastgrpc3's benchmark (`benches/contract.py`, pre-encoded).
@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 HERE = Path(__file__).resolve().parent
-FASTGRPC = HERE.parents[1] / "fastgrpc"
+FASTGRPC = HERE.parents[1] / "fastgrpc3"
 sys.path.insert(0, str(FASTGRPC / "benches"))
 
 import e2e_bench  # noqa: E402

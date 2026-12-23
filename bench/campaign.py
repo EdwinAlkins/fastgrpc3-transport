@@ -1,10 +1,10 @@
 """Lot 9 benchmark campaign: one core, several cores (workers), dependencies, middlewares.
 
-    ../fastgrpc/.venv/bin/python bench/campaign.py OUT.json [--quick]
+    ../fastgrpc3/.venv/bin/python bench/campaign.py OUT.json [--quick]
     python bench/campaign_report.py OUT.json        # the markdown tables
 
-Needs fastgrpc next to this repository (its benches and .venv, with this transport and
-fastgrpc2 installed), `ghz` and `taskset`. The server runs on CPU 0 (CPUs 0,2[,4,6] for
+Needs fastgrpc3 next to this repository (its benches), this transport and fastgrpc2 in the
+Python that runs it, `ghz` and `taskset`. The server runs on CPU 0 (CPUs 0,2[,4,6] for
 the workers), `ghz` on CPUs 2-7 (4-15 or 8-15).
 
 Each point: ghz load, rps, p50/p95/p99, failed calls (refused if > concurrency, the calls
@@ -24,8 +24,9 @@ from pathlib import Path
 from typing import Any
 
 TRANSPORT = Path(__file__).resolve().parents[1]
-FASTGRPC = TRANSPORT.parent / "fastgrpc"
-PYTHON = str(FASTGRPC / ".venv/bin/python")
+FASTGRPC = TRANSPORT.parent / "fastgrpc3"
+#: Run the campaign with the environment to measure: its servers use the same one.
+PYTHON = sys.executable
 SERVERS = str(FASTGRPC / "benches/e2e_servers.py")
 GHZ = shutil.which("ghz") or str(Path.home() / "go/bin/ghz")
 TICK = os.sysconf("SC_CLK_TCK")

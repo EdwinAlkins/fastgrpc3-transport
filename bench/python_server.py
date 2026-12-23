@@ -5,7 +5,7 @@
 `bench.v1.Bench/{Small,Medium,Large}` echo their request; each call does what fastgrpc3's
 fast path does on `grpc.aio`: decode and validate the request (`MessageCodec`), await the
 handler, encode the response. In `queue` mode, `bench.v1.Streams/Down` streams `id` medium
-messages back for a `Small(id=...)` request, as `fastgrpc/benches/stream_bench.py` does.
+messages back for a `Small(id=...)` request, as `fastgrpc3/benches/stream_bench.py` does.
 """
 
 import asyncio
@@ -15,7 +15,7 @@ from collections.abc import Awaitable, Callable
 from pathlib import Path
 from typing import Any
 
-FASTGRPC = Path(__file__).resolve().parents[2] / "fastgrpc"
+FASTGRPC = Path(__file__).resolve().parents[2] / "fastgrpc3"
 sys.path.insert(0, str(FASTGRPC / "benches"))
 
 from bridge import Bridge, streaming  # noqa: E402

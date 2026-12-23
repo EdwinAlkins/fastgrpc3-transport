@@ -3,7 +3,7 @@
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "fastgrpc" / "benches"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "fastgrpc3" / "benches"))
 
 from e2e_servers import fastgrpc3_app  # noqa: E402
 
