@@ -43,7 +43,6 @@ use tonic::server::{
 };
 use tonic::transport::{CertificateDer, ServerTlsConfig};
 use tonic::{Code, Status, Streaming};
-use tower::ServiceExt;
 
 use crate::echo::BytesCodec;
 use crate::{peer, wake};
@@ -294,23 +293,6 @@ impl Queue {
         }));
         id
     }
-}
-
-/// A call's deadline, stamped on the request by `stamp_deadline` for the router.
-#[derive(Clone, Copy)]
-struct Deadline(Instant);
-
-/// Read the deadline before tonic arms its own timer for the same header: its
-/// `GrpcTimeout` calls the inner service (this layer) just before creating that timer, so
-/// ours is never later, and as tonic polls the call before its timer, the client gets our
-/// `DEADLINE_EXCEEDED` rather than tonic's `CANCELLED: Timeout expired`. The router itself
-/// runs later, on axum's first poll: computed there, the deadline lost the race on slow
-/// machines.
-fn stamp_deadline(mut request: http::Request<Body>) -> http::Request<Body> {
-    if let Some(deadline) = deadline(request.headers()) {
-        request.extensions_mut().insert(Deadline(deadline));
-    }
-    request
 }
 
 /// The local, monotonic deadline of a call from its `grpc-timeout` header.
@@ -734,7 +716,11 @@ impl tower::Service<http::Request<Body>> for Router {
 
     fn call(&mut self, request: http::Request<Body>) -> Self::Future {
         let path = request.uri().path().to_owned();
-        let deadline = request.extensions().get::<Deadline>().map(|stamp| stamp.0);
+        // Read here, before tonic arms its own timer for the same header: its `GrpcTimeout`
+        // calls this service just before creating that timer, so ours is never later, and
+        // as tonic polls the call before its timer, the client gets our `DEADLINE_EXCEEDED`
+        // rather than tonic's `CANCELLED: Timeout expired`.
+        let deadline = deadline(request.headers());
         let (bridge, settings) = (self.bridge.clone(), self.settings);
         match (self.routes.get(&path).copied(), bridge) {
             (Some(kind), Bridge::Queue(queue)) => Box::pin(async move {
@@ -1438,10 +1424,7 @@ impl Server {
                         bridge,
                         routes,
                         settings,
-                    }
-                    .map_request(|request: http::Request<axum::body::Body>| request.map(Body::new));
-                    let routes =
-                        tonic::service::Routes::from(axum::Router::new().fallback_service(service));
+                    };
                     let (graceful, drain) = oneshot::channel::<()>();
                     let mut server = tonic::transport::Server::builder()
                         .http2_max_header_list_size(settings.max_metadata_bytes);
@@ -1453,12 +1436,9 @@ impl Server {
                             .http2_keepalive_interval(Some(interval))
                             .http2_keepalive_timeout(Some(timeout));
                     }
-                    let serve = server
-                        .layer(tower::util::MapRequestLayer::new(stamp_deadline))
-                        .add_routes(routes)
-                        .serve_with_incoming_shutdown(incoming, async {
-                            let _ = drain.await;
-                        });
+                    let serve = server.serve_with_incoming_shutdown(service, incoming, async {
+                        let _ = drain.await;
+                    });
                     tokio::pin!(serve);
                     let grace = tokio::select! {
                         _ = &mut serve => return,

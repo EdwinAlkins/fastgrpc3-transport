@@ -24,7 +24,7 @@ tower = { version = "0.5", features = ["util"] }
 tokio-stream = { version = "0.1", features = ["net"] }
 pyo3 = { version = "0.30", optional = true }
 pyo3-async-runtimes = { version = "0.30", features = ["tokio-runtime"], optional = true }
-# The version tonic routes with (`Routes` wraps an axum `Router`).
+# Only for the `echo` binary: the version tonic's `Routes` wraps.
 axum = { version = "0.8", default-features = false }
 
 [features]
