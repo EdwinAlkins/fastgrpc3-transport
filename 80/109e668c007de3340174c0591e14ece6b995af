@@ -1,0 +1,20 @@
+Cargo.toml
+  h_f3ef0ff4c98f5f 27
+bench/results/2026-12-23-python-3.15.md
+  h_f3ef0ff4c98f5f 1-64
+src/python.rs
+  h_f3ef0ff4c98f5f 719-723,1427,1439-1441
+tests/python/test_contract.py
+  h_f3ef0ff4c98f5f 1-239
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "80109e668c007de3340174c0591e14ece6b995af",
+  "prompts": {},
+  "humans": {
+    "h_f3ef0ff4c98f5f": {
+      "author": "William Nauroy <william.nauroy@gmail.com>"
+    }
+  }
+}
