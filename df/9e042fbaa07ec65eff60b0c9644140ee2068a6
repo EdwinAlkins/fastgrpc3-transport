@@ -1,0 +1,24 @@
+.github/workflows/ci.yml
+  h_f3ef0ff4c98f5f 4,34,36-39,48
+.github/workflows/release.yml
+  h_f3ef0ff4c98f5f 34,40,69,79-81
+CHANGELOG.md
+  h_f3ef0ff4c98f5f 8-21
+KNOWN_ISSUES.md
+  h_f3ef0ff4c98f5f 10
+README.md
+  h_f3ef0ff4c98f5f 10,48,57-60,70-71
+pyproject.toml
+  h_f3ef0ff4c98f5f 12-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "df9e042fbaa07ec65eff60b0c9644140ee2068a6",
+  "prompts": {},
+  "humans": {
+    "h_f3ef0ff4c98f5f": {
+      "author": "William Nauroy <william.nauroy@gmail.com>"
+    }
+  }
+}
