@@ -5,6 +5,20 @@ All notable changes to this project are documented here. The format follows
 [Semantic Versioning](https://semver.org/) (0.x: the API may change between minor
 versions).
 
+## [Unreleased]
+
+### Added
+
+- Python 3.15: wheels for CPython 3.15 on every supported platform, tested like the others.
+  protoruf 0.5.3, fastgrpc3's codec, has no Python 3.15 wheel: installing fastgrpc3 there
+  compiles it.
+
+### Changed
+
+- tonic serves the bridge's router directly, without an axum router in between: about −3 %
+  CPU per call on small messages, −2 % on medium ones, same answers on the wire
+  (`bench/results/2026-12-23-python-3.15.md`).
+
 ## [0.1.1] - 2026-11-02
 
 ### Fixed

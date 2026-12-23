@@ -7,7 +7,7 @@ to the development plan of the transport (lots 0 to 9, not published).
 |-------|--------|-----|
 | No port sharing on Windows (no `SO_REUSEPORT`) | `fastgrpc3 run --workers N` fails at start on Windows with tonic | — |
 | The Windows wake-up (loopback TCP, `sock_recv` task) has not been benchmarked against the Unix one | its throughput is unknown; tested for correctness only | 9 |
-| protoruf, fastgrpc3's codec, has no Linux aarch64 wheel | installing fastgrpc3 on Linux ARM64 compiles protoruf (this package installs without compiling) | protoruf |
+| protoruf 0.5.3, fastgrpc3's codec, has no wheel for Linux aarch64 nor for Python 3.15 | installing fastgrpc3 there compiles protoruf (this package installs without compiling) | protoruf |
 
 The differences left with `grpc.aio` on the common features are listed in
 `docs/PARITY.md`.

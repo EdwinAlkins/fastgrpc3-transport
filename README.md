@@ -7,7 +7,7 @@ loop receives the calls by batches and runs them through fastgrpc3's own runtime
 services, dependencies, hooks, middlewares and errors behave as on `grpc.aio`.
 
 > **Status: experimental.** Wheels for Linux (x86_64, aarch64), macOS (arm64, x86_64) and
-> Windows (x86_64), CPython 3.12 to 3.14, each tested in CI, on PyPI. See
+> Windows (x86_64), CPython 3.12 to 3.15, each tested in CI, on PyPI. See
 > `KNOWN_ISSUES.md` and the parity matrix `docs/PARITY.md`.
 
 ## Use it
@@ -45,7 +45,7 @@ runs on both transports.
 ## Build and test
 
 With a Rust toolchain and [maturin](https://www.maturin.rs/), next to a checkout of
-fastgrpc3 (`../fastgrpc`):
+fastgrpc3 (`../fastgrpc3`):
 
 ```bash
 cargo fmt --all -- --check
@@ -54,10 +54,10 @@ cargo test --all-targets
 
 # This checkout into fastgrpc3's environment (`uv sync --extra tonic` there installs the
 # version on PyPI instead); add `--features variant-a` for the variant A benchmark.
-maturin build --release -i ../fastgrpc/.venv/bin/python --out dist
-uv pip install --python ../fastgrpc/.venv --reinstall dist/fastgrpc3_transport-*.whl
-../fastgrpc/.venv/bin/python -m pytest ../fastgrpc/tests   # fastgrpc3, on both transports
-../fastgrpc/.venv/bin/python -m pytest tests/python
+maturin build --release -i ../fastgrpc3/.venv/bin/python --out dist
+uv pip install --python ../fastgrpc3/.venv --reinstall dist/fastgrpc3_transport-*.whl
+../fastgrpc3/.venv/bin/python -m pytest ../fastgrpc3/tests   # fastgrpc3, on both transports
+../fastgrpc3/.venv/bin/python -m pytest tests/python
 ```
 
 ## Benchmark
@@ -67,8 +67,8 @@ pinned to CPUs, `ghz` loads it from others with pre-encoded requests.
 
 ```bash
 cargo build --release --bin echo
-../fastgrpc/.venv/bin/python bench/s4_bench.py --servers raw fastgrpc3 tonic-echo tonic-B
-../fastgrpc/.venv/bin/python bench/stream_bench.py
+../fastgrpc3/.venv/bin/python bench/s4_bench.py --servers raw fastgrpc3 tonic-echo tonic-B
+../fastgrpc3/.venv/bin/python bench/stream_bench.py
 ```
 
 fastgrpc3 itself on each transport: `FASTGRPC_TRANSPORT=tonic python benches/e2e_bench.py
