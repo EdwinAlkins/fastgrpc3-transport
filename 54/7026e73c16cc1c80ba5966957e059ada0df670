@@ -1,0 +1,24 @@
+bench/campaign.py
+  h_f3ef0ff4c98f5f 3,6-7,27-29
+bench/fg3_app.py
+  h_f3ef0ff4c98f5f 6
+bench/fg3_streams.py
+  h_f3ef0ff4c98f5f 1,7
+bench/python_server.py
+  h_f3ef0ff4c98f5f 8,18
+bench/s4_bench.py
+  h_f3ef0ff4c98f5f 3,18
+bench/stream_bench.py
+  h_f3ef0ff4c98f5f 3,18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "547026e73c16cc1c80ba5966957e059ada0df670",
+  "prompts": {},
+  "humans": {
+    "h_f3ef0ff4c98f5f": {
+      "author": "William Nauroy <william.nauroy@gmail.com>"
+    }
+  }
+}
