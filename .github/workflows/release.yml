@@ -20,7 +20,7 @@ jobs:
         include:
           - { name: linux-x86_64, runner: ubuntu-latest, target: x86_64 }
           - { name: linux-aarch64, runner: ubuntu-24.04-arm, target: aarch64 }
-          - { name: macos-arm64, runner: macos-14, target: aarch64 }
+          - { name: macos-arm64, runner: macos-15, target: aarch64 }
           - { name: macos-x86_64, runner: macos-15-intel, target: x86_64 }
           - { name: windows-x86_64, runner: windows-latest, target: x64 }
     steps:
@@ -65,7 +65,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [ubuntu-latest, ubuntu-24.04-arm, macos-14, macos-15-intel, windows-latest]
+        runner: [ubuntu-latest, ubuntu-24.04-arm, macos-15, macos-15-intel, windows-latest]
         python: ["3.12", "3.13", "3.14", "3.15"]
     steps:
       - uses: actions/checkout@v4
