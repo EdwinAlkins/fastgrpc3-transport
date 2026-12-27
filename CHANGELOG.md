@@ -5,13 +5,13 @@ All notable changes to this project are documented here. The format follows
 [Semantic Versioning](https://semver.org/) (0.x: the API may change between minor
 versions).
 
-## [Unreleased]
+## [0.1.2] - 2026-12-27
 
 ### Added
 
 - Python 3.15: wheels for CPython 3.15 on every supported platform, tested like the others.
-  protoruf 0.5.3, fastgrpc3's codec, has no Python 3.15 wheel: installing fastgrpc3 there
-  compiles it.
+- protoruf, fastgrpc3's codec, has wheels for Python 3.15 since 0.6.0 and for Linux aarch64
+  since 0.6.1: installing fastgrpc3 no longer compiles anything on the supported platforms.
 
 ### Changed
 
@@ -72,5 +72,6 @@ First release: an experimental gRPC server transport for fastgrpc3 on tonic, sel
 - fastgrpc3's codec, protoruf, has no Linux aarch64 wheel yet: installing fastgrpc3 there
   compiles it.
 
+[0.1.2]: https://github.com/EdwinAlkins/fastgrpc3-transport/releases/tag/v0.1.2
 [0.1.1]: https://github.com/EdwinAlkins/fastgrpc3-transport/releases/tag/v0.1.1
 [0.1.0]: https://github.com/EdwinAlkins/fastgrpc3-transport/releases/tag/v0.1.0
