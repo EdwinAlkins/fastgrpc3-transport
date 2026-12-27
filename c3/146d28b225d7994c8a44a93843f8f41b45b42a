@@ -1,0 +1,26 @@
+.gitattributes
+  h_f3ef0ff4c98f5f 1-2
+.github/workflows/release.yml
+  h_f3ef0ff4c98f5f 47-57,79,95,97
+CHANGELOG.md
+  h_f3ef0ff4c98f5f 8,13-14,75
+Cargo.lock
+  h_f3ef0ff4c98f5f 208
+Cargo.toml
+  h_f3ef0ff4c98f5f 3
+pyproject.toml
+  h_f3ef0ff4c98f5f 7
+scripts/test-wheel.sh
+  h_f3ef0ff4c98f5f 1-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c3146d28b225d7994c8a44a93843f8f41b45b42a",
+  "prompts": {},
+  "humans": {
+    "h_f3ef0ff4c98f5f": {
+      "author": "William Nauroy <william.nauroy@gmail.com>"
+    }
+  }
+}
